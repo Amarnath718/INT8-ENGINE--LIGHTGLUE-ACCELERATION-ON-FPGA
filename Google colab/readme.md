@@ -1,4 +1,4 @@
-* Summary: In Colab, for 10 pair of photos (Total 20 photos), the overall accuracy measurement was done for float and INT8. Less than 5% deviation obtained 😁. Next step is to run the entire Lightglue on PYNQ (baseline measurement), but this is not possible on ARM A9 cortex 😓. So we saved lighglue's weights so that the board does not struggle and It also holds the correct matches from the real LightGlue. (Therefore almost same effect as that of running entire lighglue).
+* Summary: In Colab, for 10 pair of photos (Total 20 photos), the overall accuracy measurement was done for float and INT8. Less than 5% deviation obtained 😁. Next step is to run the entire Lightglue on PYNQ (baseline measurement), but this is not possible on ARM A9 cortex 😓. So we saved lighglue's weights so that the board does not struggle and It also holds the correct matches from the real LightGlue. (Therefore almost same effect as that of running entire lighglue). 😊😊
 As a result of this colab program, we'll get two files - lightglue_weight.npz and pairs.npz. These are the ones then to be uploaded to Jupyter notebook.
 
 
