@@ -42,3 +42,25 @@ gmemA, gmemB and gmemC all go to smc_mem and nowhere else.
 smc_ctrl connects only the PS M_AXI_GP0 and s_axi_control.
 Press F6. There should be no errors.
 Open the Address Editor and click Auto Assign Address. You want one network with the three gmem ports pointing to HP0_DDR_LOWOCM (0x0, 512M), and one with s_axi_control at 0x4000_0000 (64K).
+
+
+After that One thing to fix: the range shows 1G, but the PYNQ-Z2 has 512 MB.
+
+Earlier it showed 512M. The range follows the DDR size in the PS settings, so the PS has gone back to the default DDR configuration (1 GB) since you rebuilt the design.
+On the board, the PYNQ system already sets up its own DDR, so this won't stop it working. Still, the design should match the hardware.
+Fix: double-click the Zynq block and open DDR Configuration. Set Memory Part to MT41K256M16 RE-125 and Effective DRAM Bus Width to 32 Bit. After that, the Address Editor range should read 512M (high address 0x1FFF_FFFF). If it doesn't update, click Auto Assign Address again.
+Also recheck Clock Configuration while you're in there: input frequency 50 MHz, FCLK_CLK0 at 100 MHz.
+
+
+Two details are not critical for you:
+
+DDR clock (533.333 MHz): this is the Vivado default. The PYNQ-Z2 board preset uses about 525 MHz, as far as I remember. With a 50 MHz input clock you can set 525 here to match, but it makes no difference to your bitstream.
+Training/Board Details (User Input): these are board-specific delay values. The preset fills them in. They matter only if you boot the board from a Vivado-generated PS setup. With PYNQ, the board's SD-card image already initializes the DDR at boot. Loading your .bit afterwards changes only the PL (FPGA fabric), so these values are not used.
+
+You can leave everything else as it is. Click OK, then:
+
+1.Check that the Address Editor now shows 512M for the three gmem ports.
+2.In Clock Configuration, check that the input frequency is 50 and FCLK_CLK0 is 100.
+3.Press F6 to validate the design.
+4.Create the HDL wrapper (right-click design_1.bd → Create HDL Wrapper → Let Vivado manage).
+5.Click Generate Bitstream.
