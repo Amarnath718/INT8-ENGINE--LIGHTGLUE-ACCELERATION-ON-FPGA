@@ -42,7 +42,7 @@ gmemA, gmemB and gmemC all go to smc_mem and nowhere else.
 smc_ctrl connects only the PS M_AXI_GP0 and s_axi_control.
 Press F6. There should be no errors.
 Open the Address Editor and click Auto Assign Address. You want one network with the three gmem ports pointing to HP0_DDR_LOWOCM (0x0, 512M), and one with s_axi_control at 0x4000_0000 (64K).
-# After this step, check figure "Adress editor" , every setting should appear like that....
+# After this step, check figure "Address editor" , every setting should appear like that....
 
 After that One thing to fix: the range shows 1G, but the PYNQ-Z2 has 512 MB.
 
