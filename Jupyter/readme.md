@@ -1,4 +1,18 @@
 Both files are same (Just in .py and .ipynb format)
+# Opening Jupyter
+## When Pynq connected to Wi-fi modem
+In CMD, 'ping pynq' and the adress opens up, copy paste that address on to the browser
+## When pynq connected to laptop/pc 
+Each time you power on
+1. Connect the Ethernet cable between the board and the laptop, and the micro-USB (PROG/UART) cable for power and the terminal.
+2. Turn the board on and wait 1 to 2 minutes.
+3. Open PuTTY (Serial, your COM port, 115200) and log in as xilinx / xilinx.
+4. Run these
+-sudo pkill dhclient
+-sudo pkill dhcpcd
+-sudo ip addr flush dev eth0
+-sudo ip addr add 192.168.2.99/24 dev eth0
+5. In the browser, open http://192.168.2.99:9090 (password xilinx).
 
 # Final results
 
