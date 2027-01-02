@@ -8,10 +8,10 @@ Each time you power on
 2. Turn the board on and wait 1 to 2 minutes.
 3. Open PuTTY (Serial, your COM port, 115200) and log in as xilinx / xilinx.
 4. Run these
- -sudo pkill dhclient
- -sudo pkill dhcpcd
- -sudo ip addr flush dev eth0
- -sudo ip addr add 192.168.2.99/24 dev eth0
+   -sudo pkill dhclient
+   -sudo pkill dhcpcd
+   -sudo ip addr flush dev eth0
+   -sudo ip addr add 192.168.2.99/24 dev eth0
 5. In the browser, open http://192.168.2.99:9090 (password xilinx).
 
 # Final results
